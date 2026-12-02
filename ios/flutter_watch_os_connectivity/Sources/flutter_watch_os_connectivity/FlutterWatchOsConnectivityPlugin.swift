@@ -5,7 +5,7 @@ import WatchConnectivity
 typealias ReplyHandler = ([String: Any]) -> Void
 typealias ProgressHandler = (Int) -> Void
 
-public class SwiftFlutterWatchOsConnectivityPlugin: NSObject, FlutterPlugin {
+public class FlutterWatchOsConnectivityPlugin: NSObject, FlutterPlugin {
     private var watchSession: WCSession?
     private var callbackChannel: FlutterMethodChannel
     private var fileProgressTimers: [String: Timer] = [:]
@@ -14,7 +14,7 @@ public class SwiftFlutterWatchOsConnectivityPlugin: NSObject, FlutterPlugin {
     
     public static func register(with registrar: FlutterPluginRegistrar) {
         let channel = FlutterMethodChannel(name: "sstonn/flutter_watch_os_connectivity", binaryMessenger: registrar.messenger())
-        let instance = SwiftFlutterWatchOsConnectivityPlugin(callbackChannel: FlutterMethodChannel(name: "sstonn/flutter_watch_os_connectivity_callback", binaryMessenger: registrar.messenger()))
+        let instance = FlutterWatchOsConnectivityPlugin(callbackChannel: FlutterMethodChannel(name: "sstonn/flutter_watch_os_connectivity_callback", binaryMessenger: registrar.messenger()))
         registrar.addMethodCallDelegate(instance, channel: channel)
     }
     
@@ -253,7 +253,7 @@ public class SwiftFlutterWatchOsConnectivityPlugin: NSObject, FlutterPlugin {
 }
 
 //MARK: - WCSessionDelegate methods handle
-extension SwiftFlutterWatchOsConnectivityPlugin: WCSessionDelegate{
+extension FlutterWatchOsConnectivityPlugin: WCSessionDelegate{
     public func sessionReachabilityDidChange(_ session: WCSession) {
         DispatchQueue.main.async {
             self.callbackChannel.invokeMethod("reachabilityChanged", arguments: session.isReachable)
@@ -387,7 +387,7 @@ extension SwiftFlutterWatchOsConnectivityPlugin: WCSessionDelegate{
 
 
 //MARK: - Helper methods
-extension SwiftFlutterWatchOsConnectivityPlugin{
+extension FlutterWatchOsConnectivityPlugin{
     private func getPairedDeviceInfo(session: WCSession){
         DispatchQueue.main.async {
         do{
